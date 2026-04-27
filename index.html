@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Ana García López</title>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- SECCIÓN 1: SOBRE MÍ -->
+  <section id="sobre-mi">
+    <h1>Sobre mí</h1>
+    <img src="foto.jpg" alt="Foto de Ada Lovelace" width="200"/>
+    <h2>Ada Lovelace</h2>
+    <h3>Desarrolladora Web Full Stack</h3>
+
+    <p>
+      Soy desarrolladora web con más de 5 años de experiencia creando aplicaciones
+      modernas, accesibles y centradas en el usuario. Me apasiona resolver problemas
+      complejos con soluciones simples y elegantes. Trabajo tanto en frontend como en
+      backend, y disfruto colaborar en equipos ágiles y multidisciplinarios.
+    </p>
+
+    <h4>Medios de contacto</h4>
+    <ul>
+      <li>📞 Teléfono: <a href="tel:+5491112345678">+54 9 11 1234-5678</a></li>
+      <li>📧 Email: <a href="mailto:ana.garcia@email.com">ana.garcia@email.com</a></li>
+      <li>💼 LinkedIn: <a href="https://linkedin.com/in/adalovelace" target="_blank">linkedin.com/in/adalovelace</a></li>
+      <li>🐙 GitHub: <a href="https://github.com/adalovelace" target="_blank">github.com/adalovelace</a></li>
+      <li>🌐 Sitio web: <a href="https://adalovelace.dev" target="_blank">adalovelace.dev</a></li>
+    </ul>
+  </section>
+
+  <hr/>
+
+  <!-- SECCIÓN 2: HABILIDADES -->
+  <section id="habilidades">
+    <h1>Habilidades</h1>
+  
+    <table border="1" cellpadding="8" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Herramienta / Tecnología</th>
+          <th>Categoría</th>
+          <th>Nivel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>HTML5 / CSS3</td>
+          <td>Frontend</td>
+          <td>Avanzado</td>
+        </tr>
+        <tr>
+          <td>JavaScript (ES6+)</td>
+          <td>Frontend</td>
+          <td>Avanzado</td>
+        </tr>
+        <tr>
+          <td>React</td>
+          <td>Frontend</td>
+          <td>Intermedio</td>
+        </tr>
+        <tr>
+          <td>Node.js</td>
+          <td>Backend</td>
+          <td>Intermedio</td>
+        </tr>
+        <tr>
+          <td>Python</td>
+          <td>Backend</td>
+          <td>Intermedio</td>
+        </tr>
+        <tr>
+          <td>PostgreSQL</td>
+          <td>Base de datos</td>
+          <td>Intermedio</td>
+        </tr>
+        <tr>
+          <td>MySQL</td>
+          <td>Base de datos</td>
+          <td>Básico</td>
+        </tr>
+        <tr>
+          <td>Git / GitHub</td>
+          <td>Control de versiones</td>
+          <td>Avanzado</td>
+        </tr>
+        <tr>
+          <td>Docker</td>
+          <td>DevOps</td>
+          <td>Básico</td>
+        </tr>
+        <tr>
+          <td>Figma</td>
+          <td>Diseño UI/UX</td>
+          <td>Intermedio</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+ 
+
+  <!-- SECCIÓN 3: PROYECTOS -->
+  <section id="proyectos">
+    <h1>Proyectos</h1>
+  
+
+    <!-- Proyecto 1 -->
+    <article>
+      <h2>E-Commerce Tienda Online</h2>
+      <p>
+        Plataforma de comercio electrónico desarrollada con React y Node.js.
+        Incluye carrito de compras, pasarela de pagos y panel de administración.
+      </p>
+      <p><a href="https://github.com/adalovelace/ecommerce" target="_blank">Ver proyecto →</a></p>
+    </article>
+
+    <hr/>
+
+    <!-- Proyecto 2 -->
+    <article>
+      <h2>App de Gestión de Tareas</h2>
+      <p>
+        Aplicación web tipo Kanban para gestión de proyectos personales y equipos.
+        Desarrollada con Vue.js y Firebase, con sincronización en tiempo real.
+      </p>
+      <p><a href="https://github.com/adalovelace/taskapp" target="_blank">Ver proyecto →</a></p>
+    </article>
+
+    <hr/>
+
+    <!-- Proyecto 3 -->
+    <article>
+      <h2>Dashboard de Analytics</h2>
+      <p>
+        Panel de visualización de datos con gráficos interactivos para métricas
+        de negocio. Construido con Python (Flask) y Chart.js en el frontend.
+      </p>
+      <p><a href="https://github.com/adalovelace/dashboard" target="_blank">Ver proyecto →</a></p>
+    </article>
+
+  </section>
+
+  <hr/>
+
+  <!-- SECCIÓN 4: CONTACTO -->
+  <section id="contacto">
+    <h1>Contacto</h1>
+    <hr/>
+
+    <p>¿Tenés un proyecto en mente? ¡Escribime y hablamos!</p>
+
+    <form action="#" method="post">
+
+      <p>
+        <label for="nombre">Nombre completo *</label><br/>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellido" required/>
+      </p>
+
+      <p>
+        <label for="email">Correo electrónico *</label><br/>
+        <input type="email" id="email" name="email" placeholder="tu@email.com" required/>
+      </p>
+
+      <p>
+        <label for="telefono">Teléfono de contacto</label><br/>
+        <input type="tel" id="telefono" name="telefono" placeholder="+54 9 11 0000-0000"/>
+      </p>
+
+      <p>
+        <label for="mensaje">Mensaje *</label><br/>
+        <textarea id="mensaje" name="mensaje" rows="6" cols="40" placeholder="Contame sobre tu proyecto o consulta..." required></textarea>
+      </p>
+
+      <p>
+        <button type="submit">Enviar mensaje</button>
+      </p>
+
+    </form>
+  </section>
+
+
+
+  <footer>
+    <p>&copy; 2026 Ada Lovelace — Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
