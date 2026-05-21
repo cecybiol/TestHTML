@@ -1,0 +1,716 @@
+/* ============================================================
+   PORTFOLIO — 
+   Variables → Reset → Base → Header → Secciones → Responsive
+   ============================================================ */
+
+
+/* ──────────────────────────────────────────────────────────────
+   1. VARIABLES GLOBALES
+   ────────────────────────────────────────────────────────────── */
+:root {
+  /* Colores principales */
+  --color-primary:      #2563EB;   /* Azul botón/acento */
+  --color-primary-dark: #1E40AF;
+  --color-accent-red:   #EF4444;   /* Rojo (ícono email) */
+  --color-accent-blue:  #3B82F6;   /* Azul claro (ícono github) */
+
+  /* Texto */
+  --color-text-dark:    #1E293B;
+  --color-text-mid:     #475569;
+  --color-text-soft:    #64748B;
+  --color-text-light:   #94A3B8;
+
+  /* Fondos */
+  --bg-page:            #F1F5F9;   /* Fondo gris muy claro de la página */
+  --bg-card:            #FFFFFF;   /* Cards y panel principal */
+  --bg-header:          #FFFFFF;
+
+  /* Bordes */
+  --color-border:       #E2E8F0;
+
+  /* Sombras */
+  --shadow-card:        0 1px 6px rgba(0,0,0,0.07);
+  --shadow-card-hover:  0 6px 24px rgba(0,0,0,0.12);
+
+  /* Tipografía */
+  --font-body:    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Escala de texto */
+  --text-xs:   0.75rem;
+  --text-sm:   0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg:   1.0625rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+
+  /* Espaciado */
+  --space-xs:  0.375rem;
+  --space-sm:  0.75rem;
+  --space-md:  1.25rem;
+  --space-lg:  1.75rem;
+  --space-xl:  2.5rem;
+
+  /* Bordes redondeados */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-full: 9999px;
+
+  /* Ancho máximo del layout principal (igual al Figma) */
+  --max-width: 960px;
+
+  /* Transición */
+  --transition: 0.2s ease;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   2. RESET Y BASE
+   ────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-dark);
+  background-color: var(--bg-page);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+a:hover { opacity: 0.75; }
+
+img { max-width: 100%; display: block; }
+ul  { list-style: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-body);
+  line-height: 1.25;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   3. CONTENEDOR CENTRADO
+   Ancho máximo con padding lateral, centrado en página
+   ────────────────────────────────────────────────────────────── */
+.container {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   4. HEADER
+   Fondo blanco, borde inferior, nav con links + botón azul
+   Fiel al Figma: "Mi Portfolio" a la izquierda, nav a la derecha
+   ────────────────────────────────────────────────────────────── */
+header {
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 52px;
+}
+
+header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* "Mi Portfolio" — texto oscuro, peso normal */
+header h1 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text-dark);
+}
+
+header nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Links de navegación normales */
+header nav li:not(:last-child) a {
+  font-size: var(--text-sm);
+  color: var(--color-text-mid);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), color var(--transition);
+}
+header nav li:not(:last-child) a:hover {
+  background: var(--bg-page);
+  color: var(--color-text-dark);
+  opacity: 1;
+}
+
+/* Último ítem de nav: botón azul (DISEÑO FIGMA) */
+header nav li:last-child a {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--color-primary);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+header nav li:last-child a:hover {
+  background: var(--color-primary-dark);
+  opacity: 1;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   5. LAYOUT GENERAL DE SECCIONES
+   El main tiene padding vertical; cada section es una card
+   blanca redondeada sobre el fondo gris de la página
+   ────────────────────────────────────────────────────────────── */
+main {
+  padding: var(--space-lg) 0 var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Card blanca base para todas las secciones */
+main section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+main section > .container {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   6. SECCIÓN HERO — SOBRE MÍ (panel superior del Figma)
+   Card con avatar circular centrado, nombre, rol, ciudad
+   y dos botones (Contacto / LinkedIn)
+   ────────────────────────────────────────────────────────────── */
+#sobre-mi {
+  /* Sin padding extra: el container lo maneja */
+}
+
+#sobre-mi > .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+/* Avatar circular */
+#sobre-mi figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+#sobre-mi figure img {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: #D1D5DB;             /* Placeholder gris como en el Figma */
+  border: 3px solid var(--color-border);
+}
+
+/* Nombre principal */
+#sobre-mi h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+/* Rol / subtítulo */
+#sobre-mi .hero-role {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+  margin-top: -var(--space-xs);
+}
+
+/* Ciudad */
+#sobre-mi .hero-city {
+  font-size: var(--text-xs);
+  color: var(--color-text-light);
+}
+
+/* Botones de acción: Contacto y LinkedIn en fila */
+#sobre-mi .hero-actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Botón con borde (ghost) — para Contacto */
+.btn-outline {
+  display: inline-block;
+  padding: 6px 18px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-mid);
+  background: transparent;
+  transition: border-color var(--transition), color var(--transition);
+  cursor: pointer;
+}
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+/* Botón azul — para LinkedIn */
+.btn-primary {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--color-primary);
+  transition: background var(--transition);
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  opacity: 1;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   7. SECCIÓN SOBRE MÍ (bio + ícono — panel izquierdo del Figma)
+   Título azul subrayado, ícono azul circular a la izquierda
+   texto de bio a la derecha
+   ────────────────────────────────────────────────────────────── */
+#bio {
+  /* Sección separada de bio */
+}
+
+/* Título de sección con subrayado azul */
+.section-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  border-bottom: 2px solid var(--color-primary);
+  display: inline-block;
+  padding-bottom: 4px;
+  margin-bottom: var(--space-md);
+}
+
+/* Layout de bio: ícono + texto en fila */
+.bio-row {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+/* Ícono circular azul */
+.bio-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* Texto de bio */
+.bio-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-mid);
+  line-height: 1.75;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   8. HABILIDADES — tabla en lugar de las cards del Figma
+   La tabla mantiene el estilo limpio del Figma con colores
+   de acento en los encabezados
+   ────────────────────────────────────────────────────────────── */
+#habilidades {
+  /* Card blanca heredada */
+}
+
+/* Tabla de habilidades */
+#habilidades table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+/* Encabezado con fondo azul del Figma */
+#habilidades thead {
+  background: var(--color-primary);
+}
+
+#habilidades thead th {
+  color: #FFFFFF;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 10px var(--space-md);
+  text-align: left;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Celdas del cuerpo */
+#habilidades tbody td {
+  padding: 10px var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-dark);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Filas alternadas — zebra suave */
+#habilidades tbody tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+
+/* Sin borde en la última fila */
+#habilidades tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover en fila */
+#habilidades tbody tr:hover td {
+  background: #EFF6FF;
+  transition: background var(--transition);
+}
+
+/* Columna Nivel: azul y bold, como badge */
+#habilidades td:last-child {
+  font-weight: 600;
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+}
+
+/* Columna Categoría: gris tenue */
+#habilidades td:nth-child(2) {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   9. PROYECTOS — cards grises con imagen placeholder
+   Tres columnas en fila, igual al Figma
+   ────────────────────────────────────────────────────────────── */
+#proyectos {
+  /* Card blanca heredada */
+}
+
+/* Grid de proyectos: flex con 3 columnas */
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Card individual de proyecto */
+#proyectos article {
+  flex: 1 1 260px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+#proyectos article:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+/* Placeholder de imagen — gris claro como en el Figma 
+#proyectos article::before {
+  content: "CAPTURA DE\APANTALLA";
+  white-space: pre;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E2E8F0;
+  color: var(--color-text-light);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.05em;
+  height: 120px;
+  text-transform: uppercase;
+}*/
+
+#proyectos article h3 {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  padding: var(--space-sm) var(--space-sm) var(--space-xs);
+}
+
+#proyectos article p {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+  padding: 0 var(--space-sm);
+  line-height: 1.6;
+  flex: 1;
+}
+
+#proyectos article a {
+  display: inline-block;
+  margin: var(--space-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+#proyectos article a:hover {
+  opacity: 0.7;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   10. CONTACTO — inputs + botones de redes (Figma: layout dos columnas)
+   Izquierda: inputs de email/github/linkedin
+   Derecha: botones circulares de redes
+   ────────────────────────────────────────────────────────────── */
+#contacto {
+  /* Card blanca heredada */
+}
+
+/* Layout dos columnas: form inputs + botones de redes */
+.contact-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+  align-items: flex-start;
+}
+
+/* Columna izquierda: párrafo intro + campos */
+.contact-fields {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact-fields > p {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+/* Inputs de contacto — estilo Figma: borde suave, ícono izquierdo */
+.contact-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px var(--space-sm);
+  background: #FFFFFF;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.contact-input-wrap:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+/* Ícono del input */
+.contact-input-wrap .input-icon {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  flex-shrink: 0;
+}
+
+.contact-input-wrap input {
+  border: none;
+  outline: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-dark);
+  font-family: var(--font-body);
+  width: 100%;
+  background: transparent;
+}
+
+.contact-input-wrap input::placeholder {
+  color: var(--color-text-light);
+}
+
+/* Columna derecha: tres botones circulares de redes (igual al Figma) */
+.contact-social {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+/* Fila de botones circulares */
+.social-buttons {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Botón circular de red social */
+.social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-base);
+  color: var(--color-text-mid);
+  background: #FFFFFF;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Verde: GitHub */
+.social-btn.github:hover {
+  border-color: #1F883D;
+  color: #1F883D;
+  background: #F0FFF4;
+  opacity: 1;
+}
+
+/* Azul: LinkedIn */
+.social-btn.linkedin:hover {
+  border-color: #0A66C2;
+  color: #0A66C2;
+  background: #EFF6FF;
+  opacity: 1;
+}
+
+/* Rojo: Email */
+.social-btn.email:hover {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+  background: #FFF5F5;
+  opacity: 1;
+}
+
+/* Botón de envío */
+.contact-fields button[type="submit"] {
+  align-self: flex-start;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-family: var(--font-body);
+  padding: 8px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.contact-fields button[type="submit"]:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   11. FOOTER
+   Fondo oscuro, texto centrado — igual al Figma
+   ────────────────────────────────────────────────────────────── */
+footer {
+  background: #1E293B;
+  padding: var(--space-md) 0;
+  text-align: center;
+  margin-top: var(--space-sm);
+}
+
+footer p {
+  font-size: var(--text-xs);
+  color: #94A3B8;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   12. RESPONSIVE
+   ────────────────────────────────────────────────────────────── */
+
+/* ── Tablet (≤768px) ── */
+@media (max-width: 768px) {
+  .contact-layout {
+    flex-direction: column;
+  }
+
+  /* Tabla: scroll horizontal */
+  #habilidades table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Proyectos: 2 columnas */
+  #proyectos article {
+    flex: 1 1 calc(50% - var(--space-md));
+  }
+}
+
+/* ── Mobile (≤480px) ── */
+@media (max-width: 480px) {
+  header .container {
+    flex-direction: column;
+    height: auto;
+    padding: var(--space-xs) var(--space-md);
+    gap: var(--space-xs);
+  }
+
+  header {
+    height: auto;
+  }
+
+  /* Proyectos: 1 columna */
+  #proyectos article {
+    flex: 1 1 100%;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-outline,
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
